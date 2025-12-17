@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinical Duty Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>Clinical Duty Assistant</h2>
+  <div id="dutyStatus"></div>
+</header>
+
+<!-- LOGIN -->
+<div id="loginSection" class="card">
+  <h3>Doctor Login</h3>
+  <input id="loginName" placeholder="Doctor Name">
+  <input id="loginId" placeholder="Doctor ID">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="card hidden">
+  <div class="tab-buttons">
+    <button onclick="showSection('newCase')">New Patient</button>
+    <button onclick="showSection('patients')">Patients</button>
+    <button onclick="showSection('handover')">Handover</button>
+    <button onclick="showSection('notes')">Notes</button>
+    <button onclick="showSection('alerts')">Alerts</button>
+  </div>
+  <button onclick="toggleDuty()">ON / OFF Duty</button>
+</div>
+
+<!-- NEW CASE -->
+<div id="newCase" class="card hidden">
+  <h3>New Patient</h3>
+  <label>Patient Name</label><input id="pname">
+  <label>Age</label><input id="age" type="number">
+  <label>Sex</label><select id="sex"><option>Male</option><option>Female</option><option>Other</option></select>
+  <label>Ward / Area</label><select id="area"><option>Emergency</option><option>ICU</option><option>MICU</option><option>ICCU</option><option>General Ward</option></select>
+  <label>Chief Complaints</label><textarea id="complaints"></textarea>
+  <label>Comorbidities</label><textarea id="comorbid"></textarea>
+  <button onclick="savePatient()">Save Patient</button>
+  <button class="secondary" onclick="showSection('dashboard')">Back</button>
+</div>
+
+<!-- PATIENT LIST -->
+<div id="patients" class="card hidden">
+  <h3>Patient List</h3>
+  <div id="patientList"></div>
+  <button class="secondary" onclick="showSection('dashboard')">Back</button>
+</div>
+
+<!-- PATIENT DETAIL -->
+<div id="patientDetail" class="card hidden">
+  <h3 id="pdName"></h3>
+  <div class="small" id="pdArea"></div>
+
+  <h4>Vitals</h4>
+  HR <input id="hr"> BP <input id="bp"> SpO2 <input id="spo2">
+
+  <h4>GCS</h4>
+  E <select id="gE"><option>4</option><option>3</option><option>2</option><option>1</option></select>
+  V <select id="gV"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+  M <select id="gM"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+  <button onclick="calcGCS()">Calculate GCS</button>
+  <div id="gcsResult"></div>
+
+  <h4>Treatment</h4><textarea id="treatment"></textarea>
+
+  <h4>AI Clinical Guidance</h4><div id="aiBox" class="success"></div>
+
+  <h4>Notes / Learning</h4><textarea id="notes"></textarea>
+
+  <h4>Handover</h4><textarea id="handover"></textarea>
+
+  <h4>Discharge Summary</h4><textarea id="discharge"></textarea>
+
+  <button onclick="saveDetails()">Save All</button>
+  <button class="secondary" onclick="showSection('patients')">Back</button>
+</div>
+
+<!-- HANDOVER -->
+<div id="handover" class="card hidden">
+  <h3>Handover</h3>
+  <textarea id="handoverAll" placeholder="Enter handover notes for all patients..."></textarea>
+  <button onclick="saveHandover()">Save Handover</button>
+  <button class="secondary" onclick="showSection('dashboard')">Back</button>
+</div>
+
+<!-- NOTES -->
+<div id="notes" class="card hidden">
+  <h3>Personal Learning / References</h3>
+  <textarea id="notesAll" placeholder="Add study notes / references..."></textarea>
+  <button onclick="saveNotes()">Save Notes</button>
+  <button class="secondary" onclick="showSection('dashboard')">Back</button>
+</div>
+
+<!-- ALERTS -->
+<div id="alerts" class="card hidden">
+  <h3>Hospital Alerts</h3>
+  <div id="alertBox"></div>
+  <button class="secondary" onclick="showSection('dashboard')">Back</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
